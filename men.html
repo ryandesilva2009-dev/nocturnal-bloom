@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Men Perfumes</title>
+<style>
+body{font-family:Arial;text-align:center;}
+.card{margin:20px;}
+button{padding:8px 12px;margin-top:5px;}
+</style>
+</head>
+
+<body>
+
+<h1>Perfume for Men</h1>
+
+<div class="card">
+<img src="images/hawas.jpeg" width="200"><br>
+<p>Rasasi Hawas Ice - Rs.19500</p>
+<button onclick="addToCart('Hawas Ice',19500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/cdnim.jpeg" width="200"><br>
+<p>CDN Intense Man - Rs.16500</p>
+<button onclick="addToCart('CDNIM',16500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/eros.jpeg" width="200"><br>
+<p>Versace Eros - Rs.32000</p>
+<button onclick="addToCart('Eros',32000)">Add to Cart</button>
+</div>
+
+<h3>Cart: <span id="count">0</span></h3>
+<h3>Total: Rs.<span id="total">0</span></h3>
+
+<button onclick="clearCart()">Clear Cart</button>
+<br><br>
+<button onclick="window.location.href='index.html'">⬅ Back</button>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+let total=0;
+cart.forEach(item=> total+=item.price);
+
+document.getElementById("count").innerText=cart.length;
+document.getElementById("total").innerText=total;
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+</script>
+
+</body>
+</html>

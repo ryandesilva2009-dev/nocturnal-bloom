@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Women Perfumes</title>
+</head>
+<body style="font-family:Arial;text-align:center;">
+
+<h1>Perfume for Women</h1>
+
+<img src="images/cdnwoman.jpeg" width="200"><br>
+<p>Armaf CDN Woman - Rs.15000</p>
+<button onclick="addToCart('CDN Woman',15000)">Add to Cart</button>
+
+<h3>Cart: <span id="count">0</span></h3>
+<h3>Total: Rs.<span id="total">0</span></h3>
+
+<button onclick="clearCart()">Clear Cart</button>
+
+<br><br>
+<button onclick="window.location.href='index.html'">⬅ Back</button>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+let total=0;
+cart.forEach(item=> total+=item.price);
+
+document.getElementById("count").innerText=cart.length;
+document.getElementById("total").innerText=total;
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nocturnal Bloom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:Arial;margin:0;background:white;}
+
+.header{text-align:center;padding:40px 20px;}
+.logo{width:120px;border-radius:10px;}
+
+.brand{font-family:'Cinzel',serif;font-size:40px;letter-spacing:4px;}
+.brand span{color:goldenrod;font-style:italic;}
+
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:20px;}
+
+.card{width:200px;border-radius:15px;box-shadow:0 0 10px rgba(0,0,0,0.1);padding:10px;text-align:center;}
+.card img{width:100%;height:200px;object-fit:contain;}
+
+.desc{font-size:12px;color:gray;}
+
+.section{margin:40px 20px;text-align:center;}
+
+.banner{position:relative;margin:20px;}
+.banner img{width:100%;height:250px;object-fit:cover;border-radius:15px;filter:brightness(60%);}
+
+.banner-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;}
+
+.footer{background:black;color:white;text-align:center;padding:30px;}
+
+button{padding:6px 10px;margin-top:5px;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div style="display:flex; justify-content:space-between; align-items:center; padding:15px 30px;">
+    <div style="font-family:'Cinzel', serif; font-size:18px;">
+        NOCTURNAL <span style="color:goldenrod;">Bloom</span>
+    </div>
+
+    <div onclick="openCart()" style="cursor:pointer;">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </div>
+</div>
+
+<!-- CART -->
+<div id="cartPanel" style="position:fixed; top:0; right:-350px; width:300px; height:100%; background:white; padding:20px; transition:0.3s; overflow:auto;">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <h4>Total: Rs.<span id="cartTotal">0</span></h4>
+
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="openCheckout()">Proceed to Payment</button>
+    <button onclick="closeCart()">Close</button>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+<div style="background:white; padding:20px; border-radius:10px; text-align:center;">
+
+<h3>Payment Method</h3>
+
+<button onclick="showWhatsApp()">Cash on Delivery</button>
+<button onclick="showWhatsApp()">Card Payment</button>
+
+<div id="whatsappSection" style="display:none; margin-top:20px;">
+<p>Click below to send your order details:</p>
+
+<a id="waLink" target="_blank">
+    <button style="background:#25D366;color:white;">WhatsApp Order</button>
+</a>
+</div>
+
+<br><br>
+<button onclick="closeCheckout()">Cancel</button>
+
+</div>
+</div>
+
+<div class="header">
+<img src="logo.jpeg" class="logo">
+<div class="brand">NOCTURNAL <span>Bloom</span></div>
+<p>Luxury fragrance inspired by the mystery of the night.</p>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="products"></div>
+
+<!-- WOMEN -->
+<div style="position:relative; margin-bottom:20px;">
+    <img src="images/women.jpg" style="width:100%; height:400px; object-fit:cover; border-radius:15px; filter:brightness(70%);">
+    <div style="position:absolute; top:50%; left:30px; transform:translateY(-50%); color:white;">
+        <h2 style="margin:0;">Perfume for Women</h2>
+      <button onclick="window.location.href='women.html'" 
+style="margin-top:10px; padding:10px 20px; background:#6a0dad; color:white; border:none; border-radius:5px;">
+Shop Now
+</button>
+
+    </div>
+</div>
+
+<!-- MEN -->
+<div style="position:relative; margin-bottom:20px;">
+    <img src="images/men.webp" style="width:100%; height:400px; object-fit:cover; border-radius:15px; filter:brightness(70%);">
+    <div style="position:absolute; top:50%; left:30px; transform:translateY(-50%); color:white;">
+        <h2 style="margin:0;">Perfume for Men</h2>
+        <button onclick="window.location.href='men.html'" 
+style="margin-top:10px; padding:10px 20px; background:#6a0dad; color:white; border:none; border-radius:5px;">
+Shop Now
+</button>
+
+    </div>
+</div>
+
+<!-- UNISEX -->
+<div style="position:relative; margin-bottom:20px;">
+    <img src="images/unisex.webp" style="width:100%; height:400px; object-fit:cover; border-radius:15px; filter:brightness(70%);">
+    <div style="position:absolute; top:50%; left:30px; transform:translateY(-50%); color:white;">
+        <h2 style="margin:0;">Unisex Perfume</h2>
+        <button onclick="window.location.href='unisex.html'" 
+style="margin-top:10px; padding:10px 20px; background:#6a0dad; color:white; border:none; border-radius:5px;">
+Shop Now
+</button>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+
+const products = [
+{name:"Rasasi Hawas Ice",price:19500,img:"images/hawas.jpeg",desc:"Fresh aquatic scent"},
+{name:"Lattafa Khamrah",price:17500,img:"images/khamrah.jpeg",desc:"Warm sweet scent"},
+{name:"Armaf CDN Intense Man",price:16500,img:"images/cdnim.jpeg",desc:"Woody citrus"},
+{name:"Afnan 9PM Rebel",price:15500,img:"images/afnan9pm.jpeg",desc:"Sweet bold"},
+{name:"Versace Eros",price:32000,img:"images/eros.jpeg",desc:"Minty fresh"},
+{name:"Afnan Supremacy",price:18500,img:"images/supremacy.jpeg",desc:"Woody"},
+{name:"Rayhaan Lion",price:14000,img:"images/rayhaan.jpeg",desc:"Strong"},
+{name:"Liquid Brun",price:16000,img:"images/liquidbrun.jpeg",desc:"Smooth"},
+{name:"Armaf CDN Woman",price:15000,img:"images/cdnwoman.jpeg",desc:"Floral"},
+{name:"Davidoff Cool Water",price:18500,img:"images/coolwater.jpeg",desc:"Fresh"}
+];
+
+const grid = document.getElementById("products");
+
+products.forEach(p=>{
+grid.innerHTML += `
+<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p class="desc">${p.desc}</p>
+<p>Rs.${p.price}</p>
+<button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
+</div>`;
+});
+
+let cart = [];
+
+function openCart(){document.getElementById("cartPanel").style.right="0";}
+function closeCart(){document.getElementById("cartPanel").style.right="-350px";}
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+let items=document.getElementById("cartItems");
+let total=0;
+items.innerHTML="";
+
+cart.forEach((item,i)=>{
+total+=item.price;
+items.innerHTML+=`${item.name} Rs.${item.price} <button onclick="removeItem(${i})">x</button><br>`;
+});
+
+document.getElementById("cartTotal").innerText=total;
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+
+function openCheckout(){
+document.getElementById("checkoutModal").style.display="flex";
+}
+
+function closeCheckout(){
+document.getElementById("checkoutModal").style.display="none";
+}
+
+function showWhatsApp(){
+
+let message = "Hello, I want to place an order.%0A%0A" +
+"First Name:%0A" +
+"Last Name:%0A" +
+"Address:%0A" +
+"Phone Number:%0A";
+
+let phone = "947XXXXXXXX"; // 🔥 PUT YOUR NUMBER HERE
+
+document.getElementById("waLink").href = `https://wa.me/${phone}?text=${message}`;
+document.getElementById("whatsappSection").style.display="block";
+}
+
+</script>
+<!-- CONTACT FORM -->
+<div style="padding:60px 20px; text-align:center;">
+
+<h2 style="font-family:'Cinzel', serif;">Reach Out and Connect</h2>
+<p style="letter-spacing:3px;">CONNECTING FOR EXCELLENCE</p>
+
+<br>
+
+<h3>Email :</h3>
+<p>ryandesilva2009@gmail.com</p>
+
+<h3>Phone</h3>
+<p>+94763093038</p>
+
+<br><br>
+
+<div style="max-width:500px; margin:auto;">
+
+<input type="text" placeholder="First Name" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:1px solid #ccc;">
+
+<input type="text" placeholder="Last Name" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:1px solid #ccc;">
+
+<input type="text" placeholder="Mobile No" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:1px solid #ccc;">
+
+<input type="email" placeholder="Email" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:1px solid #ccc;">
+
+<textarea placeholder="Message" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:1px solid #ccc; height:120px;"></textarea>
+
+<button style="width:100%; padding:15px; background:black; color:white; border:none; border-radius:10px; font-size:16px;">
+SEND
+</button>
+
+</div>
+
+</div>
+<!-- 🔥 PREMIUM FOOTER -->
+<div style="background:linear-gradient(135deg,#4b0082,#7b2cbf); color:white; padding:50px 20px;">
+
+<div style="max-width:1000px; margin:auto; display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between;">
+
+<!-- BRAND -->
+<div>
+<h2 style="font-family:'Cinzel',serif;">Nocturnal Bloom</h2>
+<p>Luxury fragrances crafted for elegance and mystery.</p>
+<br>
+<p>📱 WhatsApp: +94763093038</p>
+</div>
+
+<!-- QUICK LINKS -->
+<div>
+<h3>Quick Links</h3>
+<p>Home</p>
+<p>Shop</p>
+<p>Cart</p>
+<p>Contact</p>
+</div>
+
+<!-- CATEGORIES -->
+<div>
+<h3>Categories</h3>
+<p>Men</p>
+<p>Women</p>
+<p>Unisex</p>
+</div>
+
+<!-- CONTACT -->
+<div>
+<h3>Contact</h3>
+<p>📍 Colombo, Sri Lanka</p>
+<p>📞 +94763093038</p>
+</div>
+
+</div>
+
+<br><br>
+
+<!-- SOCIAL -->
+<div style="text-align:center;">
+<p>Follow Us</p>
+
+<div style="font-size:22px;">
+<span>📘</span>
+<span>📸</span>
+<span>🎵</span>
+<span>▶️</span>
+</div>
+</div>
+
+<br>
+
+<!-- PAYMENTS -->
+<div style="text-align:center;">
+<p>Payments Secured By</p>
+<img src="images/visa.png" width="60">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" width="60">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" width="60">
+</div>
+
+<br><br>
+
+<!-- COPYRIGHT -->
+<div style="text-align:center; border-top:1px solid rgba(255,255,255,0.3); padding-top:20px;">
+<p>© 2026 Nocturnal Bloom</p>
+<p>Designed with elegance ✨</p>
+</div>
+
+</div>
+</body>
+</html>
